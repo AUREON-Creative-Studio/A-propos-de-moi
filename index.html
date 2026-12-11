@@ -191,6 +191,135 @@ img {
     pointer-events: none;
     user-select: none;
 }
+/* ===== PROFESSIONAL REFERENCES / COMPANY LOGOS ===== */
+.references-filter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 2.5rem auto 2rem;
+}
+
+.reference-filter-btn {
+    appearance: none;
+    border: 1px solid rgba(56, 189, 248, .22);
+    background: rgba(19, 28, 46, .72);
+    color: var(--muted);
+    padding: .65rem 1.15rem;
+    border-radius: 50px;
+    font: inherit;
+    font-size: .88rem;
+    cursor: pointer;
+    transition: color .25s ease, background .25s ease,
+                border-color .25s ease, box-shadow .25s ease,
+                transform .25s ease;
+}
+
+.reference-filter-btn:hover,
+.reference-filter-btn.active {
+    color: #07111f;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-color: transparent;
+    box-shadow: 0 7px 22px rgba(56, 189, 248, .18);
+}
+
+.reference-filter-btn:hover {
+    transform: translateY(-2px);
+}
+
+.references-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 1.5rem;
+}
+
+/* Each company is represented by its logo only. */
+.reference-logo-card {
+    min-width: 0;
+    min-height: 142px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(56, 189, 248, .15);
+    background: linear-gradient(145deg, rgba(19, 28, 46, .96), rgba(17, 24, 39, .88));
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+    transition: transform .3s ease, border-color .3s ease,
+                box-shadow .3s ease, opacity .3s ease;
+    animation: referenceLogoIn .38s ease both;
+}
+
+.reference-logo-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: 0 16px 34px rgba(56, 189, 248, .13);
+}
+
+/* White logo area keeps light and dark company logos readable. */
+.reference-logo-frame {
+    width: 100%;
+    height: 108px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px;
+    overflow: hidden;
+    border-radius: 11px;
+    background: #ffffff;
+}
+
+.reference-logo-frame img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+.reference-logo-card.is-hidden {
+    display: none !important;
+}
+
+.references-empty {
+    margin: 1.5rem 0 0;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed rgba(56, 189, 248, .2);
+    border-radius: 12px;
+}
+
+.references-empty[hidden] {
+    display: none !important;
+}
+
+@keyframes referenceLogoIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 1100px) {
+    .references-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+@media (max-width: 820px) {
+    .references-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .reference-logo-card { min-height: 130px; }
+    .reference-logo-frame { height: 96px; }
+}
+
+@media (max-width: 560px) {
+    .references-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .reference-logo-card { min-height: 116px; padding: 10px; }
+    .reference-logo-frame { height: 88px; padding: 10px; }
+    .reference-filter-btn { padding: .55rem .85rem; font-size: .78rem; }
+}
+
 </style>
 </head>
 <body>
@@ -213,6 +342,7 @@ img {
       <li><a href="#apropos">À propos</a></li>
       <li><a href="#competences">Compétences</a></li>
       <li><a href="#portfolio">Portfolio</a></li>
+      <li><a href="#references" class="active">References</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <button class="burger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
@@ -366,6 +496,162 @@ img {
   </div>
 </section>
 
+
+
+<!-- PROFESSIONAL REFERENCES -->
+<section id="references">
+  <h2 class="section-title reveal">Professional <span>References</span></h2>
+  <p class="section-sub reveal">Entreprises et organisations avec lesquelles j’ai collaboré</p>
+  <div class="divider reveal"></div>
+
+  <!-- Reference-category filters (separate from the Portfolio filters) -->
+  <div class="references-filter reveal" role="group" aria-label="Filtrer les références professionnelles">
+    <button type="button" class="reference-filter-btn active" data-reference-filter="all" aria-pressed="true">Tous</button>
+    <button type="button" class="reference-filter-btn" data-reference-filter="assurances" aria-pressed="false">Assurances</button>
+    <button type="button" class="reference-filter-btn" data-reference-filter="agro" aria-pressed="false">Agro-Alimentaire</button>
+    <button type="button" class="reference-filter-btn" data-reference-filter="hotellerie" aria-pressed="false">Hôtellerie</button>
+    <button type="button" class="reference-filter-btn" data-reference-filter="industriel" aria-pressed="false">Industriel</button>
+    <button type="button" class="reference-filter-btn" data-reference-filter="pharmaceutique" aria-pressed="false">Pharmaceutique</button>
+    <button type="button" class="reference-filter-btn" data-reference-filter="services" aria-pressed="false">Services &amp; Activités professionnelles</button>
+  </div>
+
+  <!-- Replace these example image paths with the real company logos. -->
+  <div class="references-grid" id="referencesGrid">
+
+    <!-- ASSURANCES: add/remove cards as needed -->
+    <div class="reference-logo-card" data-reference-category="assurances">
+      <div class="reference-logo-frame">
+        <img src="ARS.png" alt="Logo de l’entreprise d’assurance 1" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="assurances">
+      <div class="reference-logo-frame">
+        <img src="GAT.png" alt="Logo de l’entreprise d’assurance 2" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="assurances">
+      <div class="reference-logo-frame">
+        <img src="STAR.jpg" alt="Logo de l’entreprise d’assurance 3" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="assurances">
+      <div class="reference-logo-frame">
+        <img src="ZITOUNA.jpg" alt="Logo de l’entreprise d’assurance 4" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <!-- AGRO-ALIMENTAIRE -->
+    <div class="reference-logo-card" data-reference-category="agro">
+      <div class="reference-logo-frame">
+        <img src="GEPROS.jpg" alt="Logo de l’entreprise agroalimentaire 1" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="agro">
+      <div class="reference-logo-frame">
+        <img src="ISMAIL.jpg" alt="Logo de l’entreprise agroalimentaire 2" loading="lazy" decoding="async">
+      </div>
+    </div>
+     <div class="reference-logo-card" data-reference-category="agro">
+      <div class="reference-logo-frame">
+        <img src="NUTRIFISH.png" alt="Logo de l’entreprise agroalimentaire 3" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <!-- HOTELLERIE -->
+    <div class="reference-logo-card" data-reference-category="hotellerie">
+      <div class="reference-logo-frame">
+        <img src="MARHABA.png" alt="Logo de l’établissement hôtelier 1" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="hotellerie">
+      <div class="reference-logo-frame">
+        <img src="MARRIOTT.png" alt="Logo de l’établissement hôtelier 2" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="hotellerie">
+      <div class="reference-logo-frame">
+        <img src="OCCIDENTAL.png" alt="Logo de l’établissement hôtelier 3" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <!-- INDUSTRIEL -->
+    <div class="reference-logo-card" data-reference-category="industriel">
+      <div class="reference-logo-frame">
+        <img src="AEROPROTEC.png" alt="Logo de l’entreprise industrielle 1" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="industriel">
+      <div class="reference-logo-frame">
+        <img src="SEMAP.png" alt="Logo de l’entreprise industrielle 2" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="industriel">
+      <div class="reference-logo-frame">
+        <img src="TECALU.jpg" alt="Logo de l’entreprise industrielle 3" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <!-- PHARMACEUTIQUE -->
+    <div class="reference-logo-card" data-reference-category="pharmaceutique">
+      <div class="reference-logo-frame">
+        <img src="NOVARTIS.png" alt="Logo de l’entreprise pharmaceutique 1" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="pharmaceutique">
+      <div class="reference-logo-frame">
+        <img src="XEN.png" alt="Logo de l’entreprise pharmaceutique 2" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+    <!-- SERVICES & ACTIVITES PROFESSIONNELLES -->
+    <div class="reference-logo-card" data-reference-category="services">
+      <div class="reference-logo-frame">
+        <img src="ACADEMIE.png" alt="Logo de l’entreprise de services 1" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="services">
+      <div class="reference-logo-frame">
+        <img src="CITYDESK.png" alt="Logo de l’entreprise de services 2" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="services">
+      <div class="reference-logo-frame">
+        <img src="KARMA.jpg" alt="Logo de l’entreprise de services 3" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="services">
+      <div class="reference-logo-frame">
+        <img src="ORANGE.png" alt="Logo de l’entreprise de services 4" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="services">
+      <div class="reference-logo-frame">
+        <img src="RENAULT.png" alt="Logo de l’entreprise de services 5" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="services">
+      <div class="reference-logo-frame">
+        <img src="SAGES.jpg" alt="Logo de l’entreprise de services 6" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="services">
+      <div class="reference-logo-frame">
+        <img src="SARTEX.jpg" alt="Logo de l’entreprise de services 7" loading="lazy" decoding="async">
+      </div>
+    </div>
+    <div class="reference-logo-card" data-reference-category="services">
+      <div class="reference-logo-frame">
+        <img src="TDIS.png" alt="Logo de l’entreprise de services 8" loading="lazy" decoding="async">
+      </div>
+    </div>
+
+  </div>
+
+  <p class="references-empty" id="referencesEmpty" role="status" hidden>
+    Aucune référence n’a encore été ajoutée dans cette catégorie.
+  </p>
+</section>
+
 <!-- CONTACT -->
 <section id="contact">
   <h2 class="section-title reveal">Me <span>contacter</span></h2>
@@ -484,6 +770,70 @@ const spy=new IntersectionObserver(entries=>{
 },{rootMargin:'-40% 0px -55% 0px'});
 sections.forEach(s=>spy.observe(s));
 
+/* ========== FILTRE PROFESSIONAL REFERENCES ========== */
+(function () {
+  const filterButtons = document.querySelectorAll('.reference-filter-btn');
+  const referenceCards = Array.from(document.querySelectorAll('.reference-logo-card'));
+  const emptyMessage = document.getElementById('referencesEmpty');
+
+  if (!filterButtons.length || !referenceCards.length || !emptyMessage) return;
+
+  let activeCategory = 'all';
+
+  function applyReferenceFilter() {
+    let visibleCount = 0;
+
+    referenceCards.forEach((card) => {
+      // Ignore cards removed because their logo image could not be loaded.
+      if (!card.isConnected) return;
+
+      const matches = activeCategory === 'all' ||
+        card.dataset.referenceCategory === activeCategory;
+
+      card.classList.toggle('is-hidden', !matches);
+      if (matches) visibleCount += 1;
+    });
+
+    emptyMessage.hidden = visibleCount !== 0;
+  }
+
+  // Do not leave broken-image icons in the references grid.
+  referenceCards.forEach((card) => {
+    const image = card.querySelector('img');
+    if (image) {
+      image.addEventListener('error', () => {
+        card.remove();
+        applyReferenceFilter();
+      }, { once: true });
+    }
+  });
+
+  filterButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      activeCategory = button.dataset.referenceFilter;
+
+      filterButtons.forEach((item) => {
+        const isActive = item === button;
+        item.classList.toggle('active', isActive);
+        item.setAttribute('aria-pressed', String(isActive));
+      });
+
+      applyReferenceFilter();
+
+      // Restart the entrance animation for the visible logos.
+      referenceCards.forEach((card) => {
+        if (card.isConnected && !card.classList.contains('is-hidden')) {
+          card.style.animation = 'none';
+          void card.offsetWidth;
+          card.style.animation = '';
+        }
+      });
+    });
+  });
+
+  applyReferenceFilter();
+})();
+
 /* ========== FILTRE PORTFOLIO ========== */
 const fbuttons=document.querySelectorAll('.filter button');
 fbuttons.forEach(btn=>btn.addEventListener('click',()=>{
@@ -513,32 +863,7 @@ document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{
 }));
 
 
-/* ========== envoyer mail ========== */    
-document.getElementById('contactForm').addEventListener('submit', function(event) {
-    event.preventDefault();
-    const form = this;
-    const btn = form.querySelector('button');
-
-    fetch('send_mail.php', {
-      method: 'POST',
-      body: new FormData(form)
-    })
-    .then(response => response.json())
-    .then(data => {
-      if (data.status === 'success') {
-        btn.textContent = 'Message envoyé ✓';
-        form.reset();
-      } else {
-        btn.textContent = 'Erreur d\'envoi ❌';
-      }
-      setTimeout(() => btn.textContent = 'Envoyer le message ✈️', 2500);
-    })
-    .catch(() => {
-      btn.textContent = 'Erreur d\'envoi ❌';
-      setTimeout(() => btn.textContent = 'Envoyer le message ✈️', 2500);
-    });
-  });
-
+/* Contact form: submitted directly to FormSubmit by its HTML action. */
 
 // ======================================
 // WEBSITE CONTENT PROTECTION
